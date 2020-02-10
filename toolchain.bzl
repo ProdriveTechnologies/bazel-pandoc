@@ -31,16 +31,16 @@ def pandoc_toolchain(platform, exec_compatible_with):
     )
 
 
-def _pandoc_toolchain_impl(ctx):
+def _pandoc_toolchain_rule_impl(ctx):
     toolchain = ctx.toolchains["@bazel_pandoc//:pandoc_toolchain_type"]
     return [
         DefaultInfo(files = depset(toolchain.pandoc.files)),
         platform_common.TemplateVariableInfo({
-            "PANDOC": toolchain.pandoc.files.to_list[0].path
+            "PANDOC": toolchain.pandoc.files.to_list()[0].path
         })
     ]
 
-pandoc_toolchain = rule(
-    implementation = _pandoc_impl,
+pandoc_toolchain_rule = rule(
+    implementation = _pandoc_toolchain_rule_impl,
     toolchains = ["@bazel_pandoc//:pandoc_toolchain_type"],
 )
